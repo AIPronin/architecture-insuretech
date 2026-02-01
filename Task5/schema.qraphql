@@ -1,0 +1,29 @@
+type Document {
+  id: String
+  type: String
+  number: String
+  issueDate: String
+  expiryDate: String
+}
+
+type Relative {
+  id: String
+  relationType: String
+  name: String
+  age: Int
+}
+
+type Client {
+  id: String
+  name: String
+  age: Int
+  documents: [Document]
+  relatives: [Relative]
+}
+
+type Query {
+    # Получить информацию о клиенте по ID, с запросом нужных полей и связанных объектов
+    # Пример запроса: { getClient(id: "id-client") { id name documents { id type number expiryDate } relatives { id age } } }
+
+    getClient(id: String!): Client
+}
